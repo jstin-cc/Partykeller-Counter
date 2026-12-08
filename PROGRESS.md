@@ -7,6 +7,10 @@ die Wahrheit über den Projektstand (Kontextverlust-sicher).
 funktional komplett (Login, Dashboard mit Profil-Tab, TV-Scoreboard mit QR,
 Admin, Abend-Archiv mit Bearbeitung und CSV-Export) und end-to-end im Browser
 getestet.
+Seit 2026-12-08 (D-086): **Tagessieger erst nach Ende des Abends** —
+Abzeichen, Lorbeer und „n× Tagessieger“ im Profil zählen den laufenden
+Abend nicht mehr mit. Der Sieg kommt um 06:00 dazu, vorher bekommt der
+Führende noch nichts.
 Seit 2026-10-09 (D-085): **Start nach Node-Update** — README erklärt den
 Fehler „compiled against a different Node.js version“
 (`npm rebuild better-sqlite3`), `package.json` gibt das Install-Skript von

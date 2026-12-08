@@ -704,7 +704,9 @@ export function createDb(dbPath) {
   //  - midnightBeer:  ein Bier zwischen 00:00 und 00:59 geloggt
   //  - threeInHour:   drei Getränke innerhalb von 60 Minuten
   //  - mixMaster:     mindestens 3 Mischgetränke an einem Abend
-  //  - dayWinner:     Gesamt-Tagessieger des Abends (heute: führt aktuell)
+  //  - dayWinner:     Gesamt-Tagessieger des Abends — erst verliehen, wenn der
+  //                   Abend um 06:00 vorbei ist; wer heute führt, zählt noch
+  //                   nicht (D-086), `today` bleibt deshalb immer false
   function getPlayerStats(id) {
     const rows = stmts.playerDays.all(id);
     let best = null;
@@ -750,7 +752,7 @@ export function createDb(dbPath) {
       if (row.player_id === id) award('firstDrinker', row.day);
     }
     for (const [day, w] of getDayWinners()) {
-      if (w.playerId === id) award('dayWinner', day);
+      if (day !== today && w.playerId === id) award('dayWinner', day);
     }
 
     // Tempo-Vergleich (D-072): wie viele Getränke hatte der Spieler an

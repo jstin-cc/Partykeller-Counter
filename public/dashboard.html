@@ -395,7 +395,7 @@
           <div class="sec"><span class="sec-title">Abzeichen</span><span id="badge-hint" class="sec-hint"></span></div>
           <div class="badges">
             <div id="badge-visits" class="badge earned" hidden>🎖 <span id="badge-visits-label">Stammgast</span> <span class="badge-count">×0</span></div>
-            <div id="badge-winner" class="badge" title="Gesamt-Tagessieger des Abends">👑 Tagessieger <span class="badge-count">×0</span></div>
+            <div id="badge-winner" class="badge" title="Die meisten Getränke an einem Abend – zählt, sobald der Abend um 6 Uhr vorbei ist">👑 Tagessieger <span class="badge-count">×0</span></div>
             <div id="badge-first" class="badge" title="Das erste Getränk des Abends kam von dir">🥇 Erster Trinker <span class="badge-count">×0</span></div>
             <div id="badge-midnight" class="badge" title="Ein Bier zwischen 0 und 1 Uhr">🌙 Mitternachtsbier <span class="badge-count">×0</span></div>
             <div id="badge-hour" class="badge" title="Drei Getränke innerhalb einer Stunde">⚡ Drei in einer Stunde <span class="badge-count">×0</span></div>
@@ -600,9 +600,10 @@ if (!token || !playerId) {
         $(id).querySelector('.badge-count').textContent = `×${a.count}`;
         if (a.today) earnedToday += 1;
       }
-      $('badge-hint').textContent = earnedToday ? `${earnedToday} von 5 heute` : '';
+      // Tagessieger kann heute nicht leuchten (erst nach dem Abend, D-086)
+      $('badge-hint').textContent = earnedToday ? `${earnedToday} von 4 heute` : '';
 
-      // Lorbeer + Chip im Kopf (D-067): erst ab dem ersten Abendsieg
+      // Lorbeer + Chip im Kopf (D-067): erst ab dem ersten abgeschlossenen Abendsieg
       const wins = achievements.dayWinner?.count ?? 0;
       $('ident-emblem').classList.toggle('won', wins > 0);
       $('win-chip').hidden = wins === 0;
