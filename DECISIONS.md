@@ -2043,3 +2043,22 @@ Version solche Skripte blockieren, dann käme gar kein Binary mehr an.
 Name ohne Pin, damit die Freigabe bei Updates im `^12`-Bereich nicht
 erneut nötig ist. Ältere npm-Versionen ignorieren das Feld. Keine neue
 Dependency.
+
+## D-086 (2026-12-08): Tagessieger erst nach Ende des Abends
+
+**Entscheidung:** Das Abzeichen 👑 Tagessieger, der Lorbeer und der Chip
+„n× Tagessieger“ im Profil (D-067, D-070) zählen nur abgeschlossene Abende.
+Der laufende Party-Tag geht erst ein, wenn er um 06:00 endet (D-005). Wer
+gerade führt, bekommt noch nichts. In `getPlayerStats` bleibt
+`achievements.dayWinner.today` deshalb immer `false`, das Abzeichen leuchtet
+nie. Die Zeile über den Abzeichen sagt jetzt „n von 4 heute“ statt „von 5“.
+Der Tooltip erklärt, dass der Sieg um 6 Uhr zählt. In der Onboarding-Vorschau
+leuchtet das Tagessieger-Abzeichen ebenfalls nicht mehr.
+Unverändert bleibt das Abend-Archiv: Dort steht für den laufenden Abend
+weiterhin, wer gerade führt.
+
+**Begründung:** Wunsch des Nutzers. Bisher gab es Lorbeer und Zähler schon,
+sobald man an einem Abend vorn lag. Bei einem Überholen verschwanden sie
+wieder. Der Sieg steht aber erst fest, wenn der Abend vorbei ist. Um 06:00
+schickt der Server ohnehin einen State an alle Geräte (D-084). Dabei lädt das
+Profil die Statistik neu, und der Sieg erscheint ohne Zutun.
